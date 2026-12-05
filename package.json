@@ -1,0 +1,9 @@
+{
+  "name": "calculator-cicd",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Person 2: replace with test command\"",
+    "build": "echo \"Person 3: replace with build command\""
+  }
+}

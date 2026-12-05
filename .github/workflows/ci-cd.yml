@@ -1,0 +1,17 @@
+name: Calculator CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  setup:
+    name: Verify Setup
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Confirm trigger works
+        run: echo "Project setup and workflow trigger are working."
