@@ -3,18 +3,27 @@ name: Calculator CI/CD Pipeline
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
   setup:
-    name: Verify Setup
+    name: Setup & Validate Project
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Confirm trigger works
-        run: echo "Project setup and workflow trigger are working."
+      - name: Show trigger info
+        run: |
+          echo "Triggered by: ${{ github.actor }}"
+          echo "Event: ${{ github.event_name }} on ${{ github.ref_name }}"
+
+      - name: Check required files exist
+        run: ls index.html style.css calculator.js app.js package.json
 
   test:
     name: Run Test Cases
