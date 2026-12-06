@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "echo \"Person 2: replace with test command\"",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "build": "echo \"Person 3: replace with build command\""
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
   }
 }
