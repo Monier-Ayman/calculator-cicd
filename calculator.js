@@ -25,7 +25,7 @@ export function normalizeNumber(value) {
 }
 
 export function add(a, b) {
-  return normalizeNumber(a - b);
+  return normalizeNumber(a + b);
 }
 
 export function subtract(a, b) {
