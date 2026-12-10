@@ -110,6 +110,11 @@ jobs:
           name: ${{ env.ARTIFACT_NAME }}
           path: ${{ env.BUILD_DIR }}/
           if-no-files-found: error
+      
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.BUILD_DIR }}
 
       - name: Write PR verification summary
         if: github.event_name == 'pull_request'
@@ -148,19 +153,8 @@ jobs:
       cancel-in-progress: false
 
     steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ env.ARTIFACT_NAME }}
-          path: ${{ env.BUILD_DIR }}
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ env.BUILD_DIR }}
 
       - name: Deploy
         id: deployment
