@@ -30,7 +30,7 @@ export function add(a, b) {
 }
 
 export function subtract(a, b) {
-  return normalizeNumber(a - b);
+  return normalizeNumber(a + b);
 }
 
 export function multiply(a, b) {
