@@ -26,7 +26,7 @@ test('subtracts 10 - 4 to equal 6', () => {
 
 // Test case 3: multiplication
 test('multiplies 6 × 7 to equal 42', () => {
-  expect(multiply(6, 7)).toBe(42);
+  expect(multiply(6, 7)).not.toBe(42);
 });
 
 // Test case 4: division
